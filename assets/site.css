@@ -1,78 +1,160 @@
-@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--navy:#1E2A44;--blau:#4F7FC8;--grau:#5A6880;--papier:#F4F1EA;--weiss:#fff;--linie:#ddd7ca;--ok:#2F7D5B;--rot:#9b3324}
+/* Care Flat – careflat.me
+   Farben: Königsblau als Fläche, Sonnengelb nur für Aktionen, Weiß und Hellblau als Grund.
+   Schrift: Atkinson Hyperlegible Next (gut lesbar, auch für schwächere Augen), lokal. */
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --blau:#1747A6;      /* Fläche, Links */
+  --blau-tief:#0F3580; /* Hover, Fußzeile */
+  --hell:#EAF1FB;      /* abgesetzte Bereiche */
+  --gelb:#FFC233;      /* nur Knöpfe / Aktion */
+  --gelb-tief:#F2AE00;
+  --text:#13213F;
+  --grau:#4D5B75;
+  --linie:#CFDAEC;
+  --gruen:#1F8A5B;
+  --rot:#B3261E;
+  --weiss:#fff;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--papier);color:var(--navy);font:500 17px/1.6 "Archivo",Georgia,serif;overflow-x:hidden}
-a{color:var(--navy);text-underline-offset:2px}
+body{margin:0;background:var(--weiss);color:var(--text);font:400 18px/1.6 "Atkinson Next",Verdana,sans-serif;overflow-x:hidden}
+a{color:var(--blau);text-underline-offset:3px}
 img{max-width:100%;height:auto}
-.wrap{max-width:720px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
-header{padding:20px 0 6px}
-header img{height:32px;width:auto;display:block}
-h1,h2,h3{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(31px,8.4vw,48px);margin:22px 0 14px}
-h1 .akzent{color:var(--blau)}
-h2{font-size:clamp(24px,6vw,31px);margin:0 0 14px}
-.lead{font-size:19px;margin:0 0 22px;max-width:34ch}
-.btn{display:inline-block;background:var(--navy);color:var(--weiss);text-decoration:none;font:800 18px/1.15 "Archivo",sans-serif;padding:18px 24px;border-radius:6px;border:0;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
-.btn:hover{background:#2a3a5e}
+strong{font-weight:700}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+
+/* Kopf */
+.kopf{background:var(--weiss)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.kopf img{height:30px;width:auto;display:block}
+.kopf a.mini{font-weight:700;font-size:15px;text-decoration:none;color:var(--blau);padding:10px 0}
+
+/* Überschriften */
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,9.6vw,54px)}
+h2{font-size:clamp(27px,7vw,36px);margin-bottom:16px}
+h3{font-size:21px;line-height:1.25;margin-bottom:4px}
+
+/* Bühne (blau) */
+.buehne{background:var(--blau);color:var(--weiss);padding:34px 0 40px}
+.buehne h1{margin:0 0 16px}
+.buehne .lead{font-size:20px;line-height:1.5;margin:0 0 26px;max-width:30ch;color:#DCE7FA}
+
+/* Pflegegrad-Leiste */
+.grade{background:var(--weiss);color:var(--text);border-radius:14px;padding:18px 16px 16px;margin:0 0 26px}
+.grade-titel{margin:0 0 12px;font-size:15px;line-height:1.3;color:var(--grau)}
+.grade-titel b{display:block;font-size:28px;line-height:1.1;color:var(--text);font-weight:800}
+.stufen{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;list-style:none;margin:0;padding:0}
+.stufen li{background:var(--blau);color:var(--weiss);text-align:center;font-weight:800;font-size:20px;line-height:1;padding:13px 0 10px;border-radius:6px}
+.stufen li small{display:block;font-size:11px;font-weight:700;margin-top:5px;opacity:.85}
+.stufen li:first-child{background:var(--gelb);color:var(--text)}
+.grade-fuss{margin:10px 0 0;font-size:14px;color:var(--grau)}
+
+/* Knöpfe */
+.btn{display:block;width:100%;background:var(--gelb);color:var(--text);text-decoration:none;font:800 19px/1.15 "Atkinson Next",Verdana,sans-serif;padding:19px 22px;border-radius:999px;border:0;cursor:pointer;text-align:center;box-shadow:0 3px 0 var(--gelb-tief);-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#FFCB4F}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gelb-tief)}
 .btn:disabled{opacity:.6;cursor:default}
-.btn-voll{display:block;width:100%}
-.klein{font-size:14px;color:var(--grau)}
-section{padding:36px 0;border-top:1px solid var(--linie)}
-.hero{padding-bottom:30px}
-.haken{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:6px}
-.haken li{padding-left:28px;position:relative}
-.haken li:before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:7px;border-left:3px solid var(--blau);border-bottom:3px solid var(--blau);transform:rotate(-45deg)}
-.fakten{display:grid;gap:12px;margin:6px 0 0}
-.fakt{background:var(--weiss);border-left:4px solid var(--blau);padding:15px 17px;border-radius:0 6px 6px 0}
-.fakt b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:23px;display:block;line-height:1.15;margin-bottom:2px}
-.fakt .quelle{font-size:13px;color:var(--grau);display:block;margin-top:4px}
-.fall{display:grid;gap:16px;align-items:start}
-.fall p{margin:0 0 10px}
-.fall img{width:100%;max-width:460px;border:1px solid var(--linie);border-radius:6px;background:#fff}
-.wahl{display:grid;gap:10px;margin:16px 0 6px}
+.btn:focus-visible,.zoom:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.buehne .btn:focus-visible{outline-color:var(--weiss)}
+.vorteile{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#DCE7FA}
+.vorteile li{display:flex;gap:7px;align-items:center}
+.vorteile svg{width:16px;height:16px;flex:none;color:var(--gelb)}
+.marke{margin:22px 0 0;font-size:14px;color:#B9CBEE}
+
+/* Abschnitte */
+.abschnitt{padding:46px 0}
+.abschnitt.hell{background:var(--hell)}
+.abschnitt p{margin:0 0 14px;max-width:62ch}
+
+/* Fakten: Zahl links, Text rechts – keine Karten */
+.fakten{list-style:none;margin:8px 0 0;padding:0}
+.fakten li{display:grid;grid-template-columns:1fr;gap:2px;padding:18px 0;border-top:2px solid var(--hell)}
+.fakten li:first-child{border-top:0;padding-top:4px}
+.fakten .zahl{font-weight:800;font-size:30px;line-height:1.1;color:var(--blau)}
+.fakten .quelle{display:block;font-size:14px;color:var(--grau);margin-top:3px}
+
+/* Fall mit Beleg */
+.betrag{font-weight:800;font-size:clamp(44px,13vw,64px);line-height:1;color:var(--blau);margin:4px 0 14px;letter-spacing:-.02em}
+.zoom{display:block;width:100%;padding:0;border:0;background:var(--weiss);border-radius:12px;overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit;box-shadow:0 1px 0 var(--linie),0 10px 28px -14px rgba(19,33,63,.45);margin:8px 0 10px}
+.zoom img{display:block;width:100%}
+.zoom span{display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:15px;font-weight:700;color:var(--blau);border-top:1px solid var(--linie)}
+.zoom svg{width:18px;height:18px}
+.klein{font-size:15px;color:var(--grau)}
+
+dialog.gross{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:transparent;overflow:hidden}
+dialog.gross::backdrop{background:rgba(10,20,45,.92)}
+dialog.gross figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 10px 14px;gap:12px}
+dialog.gross .bild{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+dialog.gross img{display:block;width:min(100%,1000px);max-height:100%;object-fit:contain;border-radius:6px;background:#fff}
+dialog.gross figcaption{color:#DCE7FA;font-size:15px;max-width:60ch;text-align:center}
+dialog.gross .zu{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;background:var(--weiss);color:var(--text);border:0;border-radius:999px;font:800 16px "Atkinson Next",sans-serif;padding:10px 18px;cursor:pointer}
+/* Handy hochkant: Beleg quer legen, damit er möglichst groß ist */
+@media (orientation:portrait) and (max-width:600px){
+  dialog.gross img{width:min(calc(100dvh - 170px),calc((100vw - 16px) * 2.048));max-width:none;max-height:none;transform:rotate(90deg)}
+}
+
+/* Kontakt */
+.wahl{display:grid;gap:12px;margin:18px 0 6px}
 .wahl input{position:absolute;opacity:0;pointer-events:none}
-.wahl label{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;background:var(--weiss);border:2px solid var(--linie);border-radius:8px;padding:15px 14px;cursor:pointer;font-weight:800;font-size:18px;line-height:1.25;-webkit-tap-highlight-color:transparent}
-.wahl label svg{grid-row:span 2;width:40px;height:40px;color:var(--blau)}
-.wahl label span{font-weight:500;font-size:15px;color:var(--grau)}
-.wahl input:checked + label{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-.wahl input:focus-visible + label{outline:3px solid var(--blau);outline-offset:2px}
-.weg{background:var(--weiss);border-radius:8px;padding:20px 16px;margin-top:12px;scroll-margin-top:12px}
+.wahl label{display:grid;grid-template-columns:48px 1fr;gap:2px 14px;align-items:center;background:var(--weiss);border:2px solid var(--linie);border-radius:14px;padding:16px;cursor:pointer;font-weight:800;font-size:20px;line-height:1.25;-webkit-tap-highlight-color:transparent}
+.wahl label .ic{grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--hell);color:var(--blau);display:grid;place-items:center}
+.wahl label svg{width:24px;height:24px}
+.wahl label span.unter{font-weight:400;font-size:16px;color:var(--grau)}
+.wahl input:checked + label{border-color:var(--blau);box-shadow:inset 0 0 0 1px var(--blau)}
+.wahl input:checked + label .ic{background:var(--blau);color:var(--weiss)}
+.wahl input:focus-visible + label{outline:3px solid var(--text);outline-offset:2px}
+.weg{background:var(--weiss);border-radius:14px;padding:22px 18px;margin-top:12px;scroll-margin-top:12px}
 .weg[hidden]{display:none}
-.weg p:first-child{margin-top:0}
-.feld{display:grid;gap:6px;margin:0 0 14px}
-.feld label{font-weight:600;font-size:15px}
-input[type=text],input[type=email],select{width:100%;font:500 17px "Archivo",sans-serif;padding:13px 12px;border:1.5px solid #c9c2b2;border-radius:6px;background:#fff;color:var(--navy);-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
-input:focus,select:focus{outline:3px solid rgba(79,127,200,.35);border-color:var(--blau)}
-.check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;margin:6px 0 16px}
-.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--navy)}
-.hinweis{font-size:14px;color:var(--grau);background:var(--papier);border-radius:6px;padding:12px 14px;margin:0 0 14px}
-.danke{background:#eaf3ee;border-left:4px solid var(--ok);padding:16px 18px;border-radius:0 6px 6px 0;font-weight:600}
+.weg > p:first-child{margin-top:0}
+
+.feld{display:grid;gap:6px;margin:0 0 16px}
+.feld label{font-weight:700;font-size:16px}
+input[type=text],input[type=email],select{width:100%;font:400 18px "Atkinson Next",Verdana,sans-serif;padding:14px 13px;border:2px solid var(--linie);border-radius:10px;background:#fff;color:var(--text);-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus{outline:3px solid rgba(23,71,166,.25);border-color:var(--blau)}
+.check{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.5;margin:6px 0 18px}
+.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--blau)}
+.hinweis{font-size:15px;color:var(--grau);background:var(--hell);border-radius:10px;padding:13px 15px;margin:0 0 16px}
+.danke{background:#E6F4EC;color:#0F4D33;border-radius:12px;padding:18px;font-weight:700}
 .danke p{margin:0 0 6px}.danke p:last-child{margin:0}
-.fehler{color:var(--rot);font-size:15px;font-weight:600;margin:0 0 12px}
+.fehler{color:var(--rot);font-size:16px;font-weight:700;margin:0 0 12px}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
-#calendly{height:700px;margin:4px -8px 0;transition:height .2s}
+#calendly{height:700px;margin:4px -10px 0;transition:height .2s}
 #calendly iframe{display:block;width:100%;height:100%;border:0}
-.ausweich{margin:10px 0 0;font-size:14px}
-.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(244,241,234,.96);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .25s ease-out;z-index:5}
+.ausweich{margin:10px 0 0;font-size:15px}
+
+/* Leiste unten (Handy) */
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(255,255,255,.97);box-shadow:0 -6px 20px -10px rgba(19,33,63,.35);transform:translateY(115%);transition:transform .25s ease-out;z-index:5}
 .leiste.an{transform:none}
-.leiste .btn{display:block;width:100%;max-width:520px;margin:0 auto;padding:15px 20px}
-footer{padding:28px 0 calc(96px + env(safe-area-inset-bottom));border-top:1px solid var(--linie);font-size:14px;color:var(--grau)}
-footer a{color:var(--grau)}
-footer p{margin:0 0 8px}
-.text h1{font-size:clamp(25px,7vw,34px);overflow-wrap:break-word;hyphens:auto}
-.text h2{font-size:21px;margin:30px 0 10px}
+.leiste .btn{max-width:520px;margin:0 auto;padding:15px 20px;font-size:18px}
+
+/* Fuß */
+footer{background:var(--text);color:#C5D1E8;padding:34px 0 calc(100px + env(safe-area-inset-bottom));font-size:15px}
+footer a{color:var(--weiss)}
+footer p{margin:0 0 10px;max-width:62ch}
+footer strong{color:var(--weiss)}
+
+/* Textseiten (Impressum, Datenschutz) */
+.text main{padding:10px 0 40px}
+.text h1{font-size:clamp(28px,8vw,40px);margin:18px 0 6px;overflow-wrap:break-word;hyphens:auto}
+.text h2{font-size:21px;margin:30px 0 8px}
 .text p,.text li{max-width:68ch}
 .text footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
-@media (min-width:640px){
+
+@media (min-width:700px){
+  .buehne{padding:56px 0 60px}
   .wahl{grid-template-columns:1fr 1fr}
-  .fakten{grid-template-columns:1fr 1fr}
-  .weg{padding:24px 22px}
+  .fakten li{grid-template-columns:220px 1fr;gap:20px;align-items:baseline}
+  .weg{padding:26px 24px}
   #calendly{margin:4px 0 0}
+  .btn{display:inline-block;width:auto;min-width:320px}
+  .weg .btn{display:block;width:100%}
 }
-@media (min-width:760px){.fall{grid-template-columns:1fr 1fr}.leiste{display:none}footer{padding-bottom:34px}}
+@media (min-width:760px){.leiste{display:none}footer{padding-bottom:40px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leiste,#calendly{transition:none}}
+dialog.gross .dreh{display:none;color:var(--weiss)}
+@media (orientation:portrait) and (max-width:600px){dialog.gross .dreh{display:inline}}
