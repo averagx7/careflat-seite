@@ -1,0 +1,78 @@
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--navy:#1E2A44;--blau:#4F7FC8;--grau:#5A6880;--papier:#F4F1EA;--weiss:#fff;--linie:#ddd7ca;--ok:#2F7D5B;--rot:#9b3324}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--navy);font:500 17px/1.6 "Archivo",Georgia,serif;overflow-x:hidden}
+a{color:var(--navy);text-underline-offset:2px}
+img{max-width:100%;height:auto}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+header{padding:20px 0 6px}
+header img{height:32px;width:auto;display:block}
+h1,h2,h3{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(31px,8.4vw,48px);margin:22px 0 14px}
+h1 .akzent{color:var(--blau)}
+h2{font-size:clamp(24px,6vw,31px);margin:0 0 14px}
+.lead{font-size:19px;margin:0 0 22px;max-width:34ch}
+.btn{display:inline-block;background:var(--navy);color:var(--weiss);text-decoration:none;font:800 18px/1.15 "Archivo",sans-serif;padding:18px 24px;border-radius:6px;border:0;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#2a3a5e}
+.btn:disabled{opacity:.6;cursor:default}
+.btn-voll{display:block;width:100%}
+.klein{font-size:14px;color:var(--grau)}
+section{padding:36px 0;border-top:1px solid var(--linie)}
+.hero{padding-bottom:30px}
+.haken{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:6px}
+.haken li{padding-left:28px;position:relative}
+.haken li:before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:7px;border-left:3px solid var(--blau);border-bottom:3px solid var(--blau);transform:rotate(-45deg)}
+.fakten{display:grid;gap:12px;margin:6px 0 0}
+.fakt{background:var(--weiss);border-left:4px solid var(--blau);padding:15px 17px;border-radius:0 6px 6px 0}
+.fakt b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:23px;display:block;line-height:1.15;margin-bottom:2px}
+.fakt .quelle{font-size:13px;color:var(--grau);display:block;margin-top:4px}
+.fall{display:grid;gap:16px;align-items:start}
+.fall p{margin:0 0 10px}
+.fall img{width:100%;max-width:460px;border:1px solid var(--linie);border-radius:6px;background:#fff}
+.wahl{display:grid;gap:10px;margin:16px 0 6px}
+.wahl input{position:absolute;opacity:0;pointer-events:none}
+.wahl label{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;background:var(--weiss);border:2px solid var(--linie);border-radius:8px;padding:15px 14px;cursor:pointer;font-weight:800;font-size:18px;line-height:1.25;-webkit-tap-highlight-color:transparent}
+.wahl label svg{grid-row:span 2;width:40px;height:40px;color:var(--blau)}
+.wahl label span{font-weight:500;font-size:15px;color:var(--grau)}
+.wahl input:checked + label{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.wahl input:focus-visible + label{outline:3px solid var(--blau);outline-offset:2px}
+.weg{background:var(--weiss);border-radius:8px;padding:20px 16px;margin-top:12px;scroll-margin-top:12px}
+.weg[hidden]{display:none}
+.weg p:first-child{margin-top:0}
+.feld{display:grid;gap:6px;margin:0 0 14px}
+.feld label{font-weight:600;font-size:15px}
+input[type=text],input[type=email],select{width:100%;font:500 17px "Archivo",sans-serif;padding:13px 12px;border:1.5px solid #c9c2b2;border-radius:6px;background:#fff;color:var(--navy);-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus{outline:3px solid rgba(79,127,200,.35);border-color:var(--blau)}
+.check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;margin:6px 0 16px}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--navy)}
+.hinweis{font-size:14px;color:var(--grau);background:var(--papier);border-radius:6px;padding:12px 14px;margin:0 0 14px}
+.danke{background:#eaf3ee;border-left:4px solid var(--ok);padding:16px 18px;border-radius:0 6px 6px 0;font-weight:600}
+.danke p{margin:0 0 6px}.danke p:last-child{margin:0}
+.fehler{color:var(--rot);font-size:15px;font-weight:600;margin:0 0 12px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+#calendly{height:700px;margin:4px -8px 0;transition:height .2s}
+#calendly iframe{display:block;width:100%;height:100%;border:0}
+.ausweich{margin:10px 0 0;font-size:14px}
+.leiste{position:fixed;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(244,241,234,.96);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .25s ease-out;z-index:5}
+.leiste.an{transform:none}
+.leiste .btn{display:block;width:100%;max-width:520px;margin:0 auto;padding:15px 20px}
+footer{padding:28px 0 calc(96px + env(safe-area-inset-bottom));border-top:1px solid var(--linie);font-size:14px;color:var(--grau)}
+footer a{color:var(--grau)}
+footer p{margin:0 0 8px}
+.text h1{font-size:clamp(25px,7vw,34px);overflow-wrap:break-word;hyphens:auto}
+.text h2{font-size:21px;margin:30px 0 10px}
+.text p,.text li{max-width:68ch}
+.text footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+@media (min-width:640px){
+  .wahl{grid-template-columns:1fr 1fr}
+  .fakten{grid-template-columns:1fr 1fr}
+  .weg{padding:24px 22px}
+  #calendly{margin:4px 0 0}
+}
+@media (min-width:760px){.fall{grid-template-columns:1fr 1fr}.leiste{display:none}footer{padding-bottom:34px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leiste,#calendly{transition:none}}
