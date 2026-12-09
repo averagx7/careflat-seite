@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Care Flat – Pflegevorsorge mit Sonderkondition | Rafail Ioannou</title>
+<meta name="description" content="1.500 € im Monat schon ab Pflegegrad 1. Kostenloses 20-Minuten-Gespräch zur Pflegevorsorge mit Care Flat – telefonisch oder Infos per E-Mail.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="assets/careflat-logo.png">
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(assets/fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--navy:#1E2A44;--blau:#4F7FC8;--grau:#5A6880;--papier:#F4F1EA;--weiss:#fff;--linie:#ddd7ca;--ok:#2F7D5B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--navy);font:500 17px/1.6 "Archivo",Georgia,serif;-webkit-text-size-adjust:100%}
+a{color:var(--navy)}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+header{padding:22px 0 8px}
+header img{height:34px;width:auto;display:block}
+h1,h2{font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(30px,7.2vw,46px);margin:26px 0 14px}
+h1 .akzent{color:var(--blau)}
+h2{font-size:clamp(23px,5.2vw,30px);margin:0 0 14px}
+.lead{font-size:19px;margin:0 0 22px;max-width:36ch}
+.btn{display:inline-block;background:var(--navy);color:var(--weiss);text-decoration:none;font:800 17px/1 "Archivo",sans-serif;padding:17px 24px;border-radius:6px;border:0;cursor:pointer}
+.btn:hover{background:#2a3a5e}
+.klein{font-size:14px;color:var(--grau)}
+section{padding:38px 0;border-top:1px solid var(--linie)}
+.fakten{display:grid;gap:14px;margin:6px 0 0}
+.fakt{background:var(--weiss);border-left:4px solid var(--blau);padding:16px 18px;border-radius:0 6px 6px 0}
+.fakt b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.15}
+.fakt .quelle{font-size:13px;color:var(--grau);display:block;margin-top:4px}
+.fall{display:grid;gap:16px;align-items:start}
+.fall img{width:100%;max-width:440px;border:1px solid var(--linie);border-radius:6px;background:#fff}
+.ich{display:grid;gap:6px}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+.wahl label{display:block;background:var(--weiss);border:2px solid var(--linie);border-radius:8px;padding:16px 14px;cursor:pointer;font-weight:800;line-height:1.3}
+.wahl label span{display:block;font-weight:500;font-size:14px;color:var(--grau);margin-top:4px}
+.wahl input{position:absolute;opacity:0;pointer-events:none}
+.wahl input:checked + label{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.wahl input:focus-visible + label{outline:3px solid var(--blau);outline-offset:2px}
+.weg{background:var(--weiss);border-radius:8px;padding:20px 18px;margin-top:10px}
+.weg[hidden]{display:none}
+.feld{display:grid;gap:6px;margin:0 0 14px}
+.feld label{font-weight:600;font-size:15px}
+input[type=text],input[type=email],select{width:100%;font:500 17px "Archivo",sans-serif;padding:13px 12px;border:1.5px solid #c9c2b2;border-radius:6px;background:#fff;color:var(--navy)}
+input:focus,select:focus{outline:3px solid rgba(79,127,200,.35);border-color:var(--blau)}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;margin:6px 0 16px}
+.check input{width:20px;height:20px;margin:2px 0 0}
+.hinweis{font-size:14px;color:var(--grau);background:var(--papier);border-radius:6px;padding:12px 14px;margin:0 0 14px}
+.danke{background:#eaf3ee;border-left:4px solid var(--ok);padding:16px 18px;border-radius:0 6px 6px 0;font-weight:600}
+.fehler{color:#9b3324;font-size:15px;margin:0 0 12px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+#calendly{min-width:280px;height:720px;margin-top:6px}
+footer{padding:30px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--linie);font-size:14px;color:var(--grau)}
+footer a{color:var(--grau)}
+footer p{margin:0 0 8px}
+@media (min-width:720px){.fall{grid-template-columns:1fr 1fr}.fakten{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.wahl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="assets/careflat-logo.png" alt="Care Flat" width="146" height="34"></header>
+
+<main>
+<h1>Wenn Pflege kommt, soll Geld <span class="akzent">kein Thema</span> sein.</h1>
+<p class="lead">1.500 € im Monat – schon ab Pflegegrad 1. Ob die Sonderkondition zu Ihnen passt, klären wir in einem kostenlosen 20-Minuten-Gespräch.</p>
+<a class="btn" href="#kontakt">Gespräch vereinbaren</a>
+<p class="klein" style="margin-top:10px">Kostenlos und unverbindlich · Care Flat – ein Produkt der AXA</p>
+
+<section aria-labelledby="t-fakten">
+<h2 id="t-fakten">Warum jetzt darüber reden?</h2>
+<div class="fakten">
+<div class="fakt"><b>3.657 € im Monat</b>zahlt man in Baden-Württemberg im Schnitt selbst, wenn man ins Pflegeheim muss.<span class="quelle">Eigenanteil im 1. Jahr, Quelle: vdek, Stand 1.7.2026</span></div>
+<div class="fakt"><b>Erst die Rente, dann das Ersparte</b>Was die Pflegekasse nicht zahlt, kommt aus dem eigenen Geld – bis auf ein Schonvermögen von 10.000 €.<span class="quelle">Schonvermögen pro Person bei Sozialhilfe</span></div>
+<div class="fakt"><b>Tausende Familien</b>haben sich die Sonderkondition schon gesichert.</div>
+<div class="fakt"><b>Nicht für immer offen</b>Wie lange es die Sonderkondition für Neukunden gibt, weiß niemand. Wer abgeschlossen hat, bleibt drin.</div>
+</div>
+</section>
+
+<section aria-labelledby="t-fall">
+<h2 id="t-fall">Zahlt das am Ende auch?</h2>
+<div class="fall">
+<div>
+<p>Ein Kunde bekam Pflegegrad 1. Bis der Arzt den Nachweis geschickt hatte, vergingen Monate. Die AXA hat trotzdem alles nachgezahlt: <strong>7.500 € auf einen Schlag</strong> – fünf Monate rückwirkend.</p>
+<p class="klein">Echter Fall, mit Erlaubnis und anonym gezeigt.</p>
+</div>
+<img src="assets/beleg-7500.jpg" alt="Geschwärzte Überweisung der AXA Krankenversicherung über 7.500,00 Euro vom 08.09.2026" loading="lazy" width="897" height="438">
+</div>
+</section>
+
+<section aria-labelledby="t-ich">
+<h2 id="t-ich">Wer ruft Sie an?</h2>
+<div class="ich">
+<p>Ich bin Rafail Ioannou aus Rottweil. Im Gespräch klären wir Ihre Fragen zur Pflegevorsorge. Für Berechnung und Antrag stelle ich den Kontakt zu einem zugelassenen Versicherungsvermittler her. Sie entscheiden in Ruhe, ohne Druck.</p>
+</div>
+</section>
+
+<section id="kontakt" aria-labelledby="t-kontakt">
+<h2 id="t-kontakt">Wie möchten Sie Infos bekommen?</h2>
+<div class="wahl" role="radiogroup" aria-label="Kontaktweg">
+<input type="radio" name="weg" id="w-tel" value="telefon">
+<label for="w-tel">📞 Telefonisch<span>Uhrzeit wählen, ich rufe Sie an (20 Min.)</span></label>
+<input type="radio" name="weg" id="w-mail" value="mail">
+<label for="w-mail">✉️ Per E-Mail<span>Infos in Ruhe nachlesen, ohne Termin</span></label>
+</div>
+
+<div class="weg" id="weg-tel" hidden>
+<p style="margin-top:0">Wählen Sie eine Uhrzeit. Sie bekommen sofort eine Bestätigung per E-Mail und vor dem Termin eine Erinnerung. Verschieben oder absagen geht jederzeit über den Link in der Bestätigung.</p>
+<div id="cal-zustimmung">
+<p class="hinweis">Für die Terminauswahl nutze ich den Dienst Calendly. Erst wenn Sie auf den Knopf klicken, wird Calendly geladen und es werden Daten an Calendly (USA) übertragen. Mehr dazu in der <a href="datenschutz.html#calendly">Datenschutzerklärung</a>.</p>
+<button class="btn" type="button" id="cal-laden">Termin auswählen</button>
+</div>
+<div id="calendly" hidden></div>
+</div>
+
+<div class="weg" id="weg-mail" hidden>
+<form id="mailform" novalidate>
+<div class="feld"><label for="f-name">Ihr Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+<div class="feld"><label for="f-mail">Ihre E-Mail-Adresse</label><input type="email" id="f-mail" name="email" autocomplete="email" required></div>
+<div class="feld"><label for="f-wen">Für wen interessieren Sie sich?</label>
+<select id="f-wen" name="fuerwen" required>
+<option value="">Bitte wählen</option>
+<option>Für mich</option>
+<option>Für meine Eltern</option>
+<option>Für jemand anderen</option>
+</select></div>
+<div class="hp" aria-hidden="true"><label for="f-web">Bitte leer lassen</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="check"><input type="checkbox" id="f-ok" name="einwilligung" required>
+<label for="f-ok">Ja, ich möchte von Rafail Ioannou (Care Flat) per E-Mail Informationen zur Pflegevorsorge mit Care Flat erhalten. Ich kann diese Einwilligung jederzeit per E-Mail an info@careflat.me widerrufen. Hinweise in der <a href="datenschutz.html">Datenschutzerklärung</a>.</label></div>
+<p class="fehler" id="f-fehler" hidden></p>
+<button class="btn" type="submit" id="f-senden">Infos anfordern</button>
+</form>
+<div class="danke" id="danke" hidden>Danke! Sie bekommen in Kürze eine E-Mail von mir. – Rafail Ioannou</div>
+</div>
+</section>
+</main>
+
+<footer>
+<p><strong>Care Flat – ein Produkt der AXA.</strong> Rafail Ioannou berät nicht selbst als Versicherungsvermittler, sondern stellt den Kontakt zu einem zugelassenen Vermittler her.</p>
+<p>Für Betriebe und Kooperationen: info@careflat.me</p>
+<p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+</div>
+
+<script>
+// ---- Einstellungen (vom Google-Formular, nicht verändern ohne Prüfung) ----
+const FORM = {
+  action: "GOOGLE_FORM_ACTION_URL",           // https://docs.google.com/forms/d/e/…/formResponse
+  name: "entry.NAME", email: "entry.EMAIL", fuerwen: "entry.FUERWEN",
+  einwilligung: "entry.EINWILLIGUNG", text: "entry.TEXTVERSION", quelle: "entry.QUELLE"
+};
+const EINWILLIGUNG_VERSION = "E-Mail-Einwilligung v1 (09.12.2026)";
+const CALENDLY = "https://calendly.com/careflat-me/telefonat-vereinbaren";
+
+// Quelle: welches Video (careflat.me/?v=R8)
+const quelle = (new URLSearchParams(location.search).get("v") || "direkt").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 20);
+
+// Wegwahl
+const telBox = document.getElementById("weg-tel"), mailBox = document.getElementById("weg-mail");
+document.querySelectorAll('input[name="weg"]').forEach(r => r.addEventListener("change", () => {
+  const tel = document.getElementById("w-tel").checked;
+  telBox.hidden = !tel; mailBox.hidden = tel;
+}));
+
+// Calendly erst nach Klick laden (2-Klick)
+document.getElementById("cal-laden").addEventListener("click", () => {
+  const box = document.getElementById("calendly");
+  const url = CALENDLY + "?hide_gdpr_banner=1&locale=de&utm_source=careflat.me&utm_content=" + encodeURIComponent(quelle);
+  box.hidden = false; document.getElementById("cal-zustimmung").hidden = true;
+  box.innerHTML = '<iframe title="Termin auswählen" src="' + url + '" width="100%" height="100%" style="border:0" loading="lazy"></iframe>';
+});
+
+// E-Mail-Formular -> Google-Formular im Hintergrund
+document.getElementById("mailform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, fehler = document.getElementById("f-fehler");
+  if (f.website.value) return; // Spam-Falle
+  const name = f.name.value.trim(), mail = f.email.value.trim(), wen = f.fuerwen.value;
+  let msg = "";
+  if (!name) msg = "Bitte geben Sie Ihren Namen an.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) msg = "Bitte prüfen Sie Ihre E-Mail-Adresse.";
+  else if (!wen) msg = "Bitte wählen Sie, für wen Sie sich interessieren.";
+  else if (!f.einwilligung.checked) msg = "Bitte bestätigen Sie das Häkchen, damit ich Ihnen schreiben darf.";
+  if (msg) { fehler.textContent = msg; fehler.hidden = false; return; }
+  fehler.hidden = true;
+  const btn = document.getElementById("f-senden"); btn.disabled = true; btn.textContent = "Wird gesendet …";
+  const d = new URLSearchParams();
+  d.append(FORM.name, name); d.append(FORM.email, mail); d.append(FORM.fuerwen, wen);
+  d.append(FORM.einwilligung, "Ja"); d.append(FORM.text, EINWILLIGUNG_VERSION + ": " + document.querySelector('label[for="f-ok"]').innerText.trim());
+  d.append(FORM.quelle, quelle);
+  try {
+    await fetch(FORM.action, { method: "POST", mode: "no-cors", body: d });
+    f.hidden = true; document.getElementById("danke").hidden = false;
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Infos anfordern";
+    fehler.textContent = "Das hat leider nicht geklappt. Schreiben Sie mir gern direkt an info@careflat.me."; fehler.hidden = false;
+  }
+});
+</script>
+</body>
+</html>
