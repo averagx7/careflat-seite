@@ -82,7 +82,7 @@ h3{font-size:21px;line-height:1.25;margin-bottom:4px}
 .punkte li{position:relative;padding:18px;border:2px solid var(--hell);border-radius:14px}
 .punkte h3{padding:3px 0 4px 42px;margin:0 0 6px;min-height:30px}
 .punkte li::before{content:"";position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--blau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.punkte li.ehrlich{background:var(--hell);border-color:var(--hell)}
+.punkte li.ehrlich{background:var(--hell);border-color:var(--hell);grid-column:1/-1}
 .punkte li.ehrlich::before{content:"i";background:var(--gelb);color:var(--text);font-weight:800;font-size:18px;display:grid;place-items:center}
 .abschnitt .punkte p{margin:0}
 
