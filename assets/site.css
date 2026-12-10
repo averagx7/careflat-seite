@@ -76,6 +76,27 @@ h3{font-size:21px;line-height:1.25;margin-bottom:4px}
 .fakten li:first-child{border-top:0;padding-top:4px}
 .fakten .zahl{font-weight:800;font-size:30px;line-height:1.1;color:var(--blau)}
 .fakten .quelle{display:block;font-size:14px;color:var(--grau);margin-top:3px}
+.abschnitt .fakten-text{margin:6px 0 0;padding-top:18px;border-top:2px solid var(--hell)}
+
+/* Ablauf: echte Reihenfolge, deshalb nummeriert, Linie verbindet die Schritte */
+.ablauf{list-style:none;margin:8px 0 0;padding:0;counter-reset:schritt}
+.ablauf li{position:relative;padding:0 0 22px 58px;counter-increment:schritt}
+.ablauf li::before{content:counter(schritt);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;background:var(--blau);color:var(--weiss);font-weight:800;font-size:19px;display:grid;place-items:center}
+.ablauf li:not(:last-child)::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--linie)}
+.ablauf li:last-child{padding-bottom:0}
+.ablauf h3{margin:0 0 4px}
+.abschnitt .ablauf p{margin:0}
+
+/* Häufige Fragen: zum Aufklappen */
+.fragen-titel{margin-top:44px}
+.fragen details{border-top:2px solid var(--hell)}
+.fragen details:last-child{border-bottom:2px solid var(--hell)}
+.fragen summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:700;font-size:18px;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--hell);color:var(--blau);font-weight:800;font-size:22px;line-height:32px;text-align:center}
+.fragen details[open] summary::after{content:"–"}
+.fragen summary:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.abschnitt .fragen p{margin:0 0 16px}
 
 /* Fall mit Beleg */
 .betrag{font-weight:800;font-size:clamp(44px,13vw,64px);line-height:1;color:var(--blau);margin:4px 0 14px;letter-spacing:-.02em}

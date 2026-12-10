@@ -14,7 +14,11 @@
 <meta property="og:title" content="Wenn Pflege kommt, soll Geld kein Thema sein.">
 <meta property="og:description" content="1.500 € im Monat schon ab Pflegegrad 1. Kostenloses 20-Minuten-Gespräch zur Pflegevorsorge.">
 <meta property="og:url" content="https://www.careflat.me/">
-<meta property="og:image" content="https://www.careflat.me/assets/careflat-logo.png">
+<meta property="og:image" content="https://www.careflat.me/assets/careflat-vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wenn Pflege kommt, soll Geld kein Thema sein. Care Flat zahlt 1.500 € im Monat ab Pflegegrad 1.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/careflat-logo.png">
 <link rel="preload" href="assets/fonts/atkinson-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -28,7 +32,7 @@
 <main>
 <div class="buehne"><div class="wrap">
 <h1>Wenn Pflege kommt, soll Geld kein Thema sein.</h1>
-<p class="lead">Ob die Sonderkondition zu Ihnen passt, klären wir in einem kostenlosen Gespräch von 20 Minuten.</p>
+<p class="lead">Care Flat ist eine Pflegezusatzversicherung der AXA. Ob die Sonderkondition zu Ihnen passt, klären wir in einem kostenlosen Gespräch von 20 Minuten.</p>
 
 <div class="grade" role="img" aria-label="Care Flat zahlt 1.500 Euro im Monat, schon ab Pflegegrad 1 von 5">
 <p class="grade-titel"><span>Care Flat zahlt</span><b>1.500 € im Monat</b></p>
@@ -52,9 +56,8 @@
 <ul class="fakten">
 <li><span class="zahl">3.657 €</span><span>im Monat zahlt man in Baden-Württemberg im Schnitt selbst, wenn man ins Pflegeheim muss.<span class="quelle">Eigenanteil im 1. Jahr, Quelle: vdek, Stand 1.7.2026</span></span></li>
 <li><span class="zahl">10.000 €</span><span>Erspartes darf man behalten. Was die Pflegekasse nicht zahlt, kommt vorher aus Rente und Ersparnissen.<span class="quelle">Schonvermögen pro Person bei Sozialhilfe</span></span></li>
-<li><span class="zahl">Tausende</span><span>Familien haben sich die Sonderkondition schon gesichert.</span></li>
-<li><span class="zahl">Nicht ewig</span><span>Wie lange es die Sonderkondition für Neukunden gibt, weiß niemand. Wer abgeschlossen hat, bleibt drin.</span></li>
 </ul>
+<p class="fakten-text">Tausende Familien haben sich die Sonderkondition schon gesichert. Wie lange es sie für Neukunden gibt, weiß niemand. Wer abgeschlossen hat, bleibt drin.</p>
 </div></section>
 
 <section class="abschnitt hell" aria-labelledby="t-fall"><div class="wrap">
@@ -76,9 +79,21 @@
 </figure>
 </dialog>
 
-<section class="abschnitt" aria-labelledby="t-ich"><div class="wrap">
-<h2 id="t-ich">Wer ruft Sie an?</h2>
-<p>Ein Ansprechpartner von Care Flat ruft Sie zur gewählten Uhrzeit an. Im Gespräch klären wir Ihre Fragen zur Pflegevorsorge. Für Berechnung und Antrag stellen wir den Kontakt zu einem zugelassenen Versicherungsvermittler her. Sie entscheiden in Ruhe, ohne Druck.</p>
+<section class="abschnitt" aria-labelledby="t-ablauf"><div class="wrap">
+<h2 id="t-ablauf">So läuft das Gespräch ab</h2>
+<ol class="ablauf">
+<li><h3>Uhrzeit wählen</h3><p>Sie wählen hier eine Uhrzeit, die Ihnen passt. Die Bestätigung kommt per E-Mail.</p></li>
+<li><h3>Wir rufen Sie an</h3><p>Ein Ansprechpartner von Care Flat ruft Sie zur gewählten Uhrzeit an. In 20 Minuten klären wir Ihre Fragen und ob die Sonderkondition zu Ihnen passt.</p></li>
+<li><h3>Sie entscheiden</h3><p>Möchten Sie eine Berechnung, stellen wir den Kontakt zu einem zugelassenen Versicherungsvermittler her. Sie entscheiden in Ruhe, ohne Druck.</p></li>
+</ol>
+
+<h2 class="fragen-titel" id="t-fragen">Häufige Fragen</h2>
+<div class="fragen" aria-labelledby="t-fragen">
+<details><summary>Was kostet das Gespräch?</summary><p>Nichts. Das Gespräch ist kostenlos und unverbindlich.</p></details>
+<details><summary>Muss ich im Gespräch etwas unterschreiben?</summary><p>Nein. Im Gespräch unterschreiben Sie nichts. Ob Sie danach einen Antrag stellen, entscheiden Sie selbst.</p></details>
+<details><summary>Ruft mich danach ein Vertreter an?</summary><p>Nur wenn Sie eine Berechnung möchten. Dann stellen wir den Kontakt zu einem zugelassenen Versicherungsvermittler her.</p></details>
+<details><summary>Muss ich etwas vorbereiten?</summary><p>Nein. Unterlagen brauchen Sie für das Gespräch nicht.</p></details>
+</div>
 </div></section>
 
 <section class="abschnitt hell" id="kontakt" aria-labelledby="t-kontakt"><div class="wrap">
@@ -167,8 +182,8 @@ function zeigeWeg(tel, scrollen) {
 }
 $("w-tel").addEventListener("change", () => zeigeWeg(true, true));
 $("w-mail").addEventListener("change", () => zeigeWeg(false, true));
-if (location.hash === "#telefon") zeigeWeg(true, false);
-if (location.hash === "#email") zeigeWeg(false, false);
+// Telefon ist vorausgewählt (Hauptweg); careflat.me/#email öffnet den E-Mail-Weg
+zeigeWeg(location.hash !== "#email", false);
 
 // Calendly erst nach Klick laden (2-Klick)
 const calParams = "?hide_gdpr_banner=1&hide_event_type_details=1&locale=de"
