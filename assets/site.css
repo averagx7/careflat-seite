@@ -77,6 +77,14 @@ h3{font-size:21px;line-height:1.25;margin-bottom:4px}
 .fakten .zahl{font-weight:800;font-size:30px;line-height:1.1;color:var(--blau)}
 .fakten .quelle{display:block;font-size:14px;color:var(--grau);margin-top:3px}
 .abschnitt .fakten-text{margin:6px 0 0;padding-top:18px;border-top:2px solid var(--hell)}
+.hell .fakten li,.hell .fakten-text{border-top-color:var(--linie)}
+.punkte{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px}
+.punkte li{position:relative;padding:18px;border:2px solid var(--hell);border-radius:14px}
+.punkte h3{padding:3px 0 4px 42px;margin:0 0 6px;min-height:30px}
+.punkte li::before{content:"";position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--blau) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.punkte li.ehrlich{background:var(--hell);border-color:var(--hell)}
+.punkte li.ehrlich::before{content:"i";background:var(--gelb);color:var(--text);font-weight:800;font-size:18px;display:grid;place-items:center}
+.abschnitt .punkte p{margin:0}
 
 /* Ablauf: echte Reihenfolge, deshalb nummeriert, Linie verbindet die Schritte */
 .ablauf{list-style:none;margin:8px 0 0;padding:0;counter-reset:schritt}
@@ -169,6 +177,7 @@ footer strong{color:var(--weiss)}
 @media (min-width:700px){
   .buehne{padding:56px 0 60px}
   .wahl{grid-template-columns:1fr 1fr}
+  .punkte{grid-template-columns:1fr 1fr}
   .fakten li{grid-template-columns:220px 1fr;gap:20px;align-items:baseline}
   .weg{padding:26px 24px}
   #calendly{margin:4px 0 0}
